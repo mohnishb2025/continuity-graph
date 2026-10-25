@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: continuity-graph
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: FALKORDB_URL
+        sync: false
+      - key: FALKORDB_GRAPH
+        value: continuity
+      - key: BRIGHTDATA_API_KEY
+        sync: false
+      - key: BRIGHTDATA_SERP_ZONE
+        value: serp_api1
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
